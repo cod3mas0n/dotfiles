@@ -1,7 +1,7 @@
 ---
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: check-merge-conflict
       - id: end-of-file-fixer
@@ -21,26 +21,26 @@ repos:
         files: "\\.sh$"
 
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.36.2
+    rev: v1.38.0
     hooks:
       - id: yamllint
         args: ["-c", ".yamllint"]
 
   - repo: https://github.com/google/yamlfmt
-    rev: v0.16.0
+    rev: v0.21.0
     hooks:
       - id: yamlfmt
         args: ["-conf", ".yamlfmt"]
 
   - repo: https://github.com/markdownlint/markdownlint
-    rev: v0.12.0
+    rev: v0.18.1
     hooks:
       - id: markdownlint
         # insted of args, use the .mdlrc
         # args: ["-r", "~MD007,~MD013"]
 
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.12.0
+    rev: v2.16.1
     hooks:
       - id: hadolint
         name: Lint Dockerfiles
@@ -52,18 +52,18 @@ repos:
 
 # Security
   - repo: https://github.com/gitleaks/gitleaks
-    rev: v8.27.2
+    rev: v8.30.1
     hooks:
       - id: gitleaks
         args: ["--pre-commit", "--redact", "--staged", "--verbose"]
+# Security
 
-  - repo: https://github.com/Yelp/detect-secrets
-    rev: v1.5.0
+  - repo: local
     hooks:
-      - id: detect-secrets
-        args: ['scan']
-
-  - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.90.5
-    hooks:
-      - id: trufflehog
+      - id: trufflehog-full-scan
+        name: TruffleHog - Full Repository Secret Scan
+        entry: trufflehog filesystem . --config=.trufflehog.yaml --exclude-paths=.trufflehog-exclude --results=verified,unverified,unknown --fail
+        language: system
+        pass_filenames: false
+        always_run: true
+        verbose: true
