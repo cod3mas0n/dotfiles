@@ -184,9 +184,9 @@ export EDITOR="vim"
 alias re='reboot'
 alias po='sudo shutdown --poweroff'
 alias curlx='curl -x "socks5h://127.0.0.1:10808"'
-
-export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/go/bin:$HOME/.minio-binaries:$PATH
 alias open='gio open'
+
+export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/go/bin:$HOME/.iximiuz/labctl/bin:$HOME/.opencode/bin:$PATH
 
 # ---- K8s --------
 
@@ -202,6 +202,9 @@ complete -F _kube_contexts kubectx kctx
 source <(argocd completion bash)
 # Argo WorkFlow
 # source <(argo completion bash)
+
+# ---- Iximiuz --------
+source <(labctl completion bash)
 
 # ---- FuzzyFinder (fzf) --------
 
@@ -231,8 +234,13 @@ alias mkpasswd='mkpasswd --method=SHA-512'
 # ---- Set proxy --------
 
 custom_setproxy() {
-    export http_proxy="http://127.0.0.1:10808"
-    export https_proxy="http://127.0.0.1:10808"
+    export HTTP_PROXY="http://127.0.0.1:10808"
+    export HTTPS_PROXY="http://127.0.0.1:10808"
+    export NO_PROXY="localhost,127.0.0.1,::1,.ir,*.ir"
+    # mirror to lowercase for broader compatibility
+    export http_proxy="$HTTP_PROXY"
+    export https_proxy="$HTTPS_PROXY"
+    export no_proxy="$NO_PROXY"
     echo "Proxy has been set."
 }
 
