@@ -234,20 +234,26 @@ alias mkpasswd='mkpasswd --method=SHA-512'
 # ---- Set proxy --------
 
 custom_setproxy() {
-    export HTTP_PROXY="http://127.0.0.1:10808"
-    export HTTPS_PROXY="http://127.0.0.1:10808"
+    local proxy="${1:-http://127.0.0.1:10808}"
+
+    export HTTP_PROXY="$proxy"
+    export HTTPS_PROXY="$proxy"
+    export ALL_PROXY="$proxy"
     export NO_PROXY="localhost,127.0.0.1,::1,.ir,*.ir"
-    # mirror to lowercase for broader compatibility
+
+    # lowercase mirrors
     export http_proxy="$HTTP_PROXY"
     export https_proxy="$HTTPS_PROXY"
+    export all_proxy="$ALL_PROXY"
     export no_proxy="$NO_PROXY"
-    echo "Proxy has been set."
+
+    echo "Proxy set to $proxy"
 }
 
 custom_unsetproxy() {
-    unset http_proxy
-    unset https_proxy
-    echo "Proxy has been unset."
+    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
+    unset http_proxy https_proxy all_proxy no_proxy
+    echo "Proxy unset."
 }
 
 kube_config_gen() {
