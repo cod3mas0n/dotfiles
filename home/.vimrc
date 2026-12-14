@@ -40,7 +40,7 @@ syntax enable
 call plug#begin('~/.vim/plugged')
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
-Plug 'ycm-core/YouCompleteMe', { 'do': './install.py --all' }
+Plug 'ycm-core/YouCompleteMe', { 'do': './install.py --clangd-completer --go-completer --rust-completer' }
 Plug 'preservim/nerdtree'
 Plug 'fatih/vim-go'
 Plug 'godlygeek/tabular'
