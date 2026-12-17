@@ -1,24 +1,110 @@
+---
 name: ci-dotfiles
+
 on:
   push:
+    branches:
+      - main
     tags:
       - "*"
-    branches: [ main ]
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
 jobs:
-  ci-dotfiles:
+  lint:
+    name: Lint Workflows, YAML & Shell
     runs-on: ubuntu-latest
+    timeout-minutes: 10
 
     steps:
-      - uses: actions/checkout@v6
+      - name: Checkout repository
+        uses: actions/checkout@v6
 
-      - name: Install deps, make & lint
+      - name: Install linters
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends shellcheck yamllint
+
+      - name: Download actionlint
+        id: get-actionlint
+        shell: bash
+        run: |
+          bash <(curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash)
+
+      - name: Run actionlint
+        shell: bash
+        run: ${{ steps.get-actionlint.outputs.executable }} -color
+
+      - name: Lint GitHub YAML files
+        run: |
+          yamllint -d "{extends: default, rules: {line-length: {max: 180}, truthy: {check-keys: false}}}" .github/
+
+      - name: Lint Bash dotfiles with ShellCheck
+        run: |
+          shellcheck -s bash --severity=error home/.bashrc home/.bash_profile
+
+  pre-commit:
+    name: Pre-commit Hooks & Config Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache pre-commit environments
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pre-commit
+          key: pre-commit-${{ runner.os }}-py3.12-${{ hashFiles('.pre-commit-config.yaml') }}
+          restore-keys: |
+            pre-commit-${{ runner.os }}-py3.12-
+
+      - name: Install pre-commit
+        run: python -m pip install --upgrade pip pre-commit
+
+      - name: Validate pre-commit configs (root & project-inits)
+        run: |
+          pre-commit validate-config .pre-commit-config.yaml project-inits/.pre-commit-config.yaml
+
+      - name: Run pre-commit hooks
+        env:
+          # TruffleHog full scan runs in the dedicated security.yml workflow
+          SKIP: trufflehog-full-scan
+        run: pre-commit run --all-files --show-diff-on-failure
+
+  dotfiles-install:
+    name: Dotfiles Install Test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bash git make shellcheck vim curl
+
+      - name: Run make targets
         env:
           TERM: xterm
         run: |
-          sudo apt update && sudo apt install -y bash git make shellcheck vim curl
           make help
           make dotfiles
-        # shellcheck ~/.bashrc
-        # shellcheck ~/.bash_profile
+...
