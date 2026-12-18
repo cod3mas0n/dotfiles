@@ -32,12 +32,10 @@ repos:
       - id: yamlfmt
         args: ["-conf", ".yamlfmt"]
 
-  - repo: https://github.com/markdownlint/markdownlint
-    rev: v0.18.1
+  - repo: https://github.com/igorshubovych/markdownlint-cli
+    rev: v0.50.1
     hooks:
       - id: markdownlint
-        # insted of args, use the .mdlrc
-        # args: ["-r", "~MD007,~MD013"]
 
   - repo: https://github.com/hadolint/hadolint
     rev: v2.16.1
