@@ -31,9 +31,11 @@ gnome-gtk: ## Links gtk-3 and gtk-4 configs in ~/.config/gtk-3,4
 	ln -fs ${DOTFILES_DIR_PATH}/.config/gtk-4.0 ~/.config/gtk-4.0
 
 .PHONY: git-config
-git-config: ## Links .gitconfig to ~/.gitconfig
+git-config: ## Links .gitconfig and identity includes to ~/
 	@echo "## —— .gitconfig -----------------------------------------------------------------------------------"
 	ln -fs ${DOTFILES_DIR_PATH}/.gitconfig ~/.gitconfig
+	ln -fs ${DOTFILES_DIR_PATH}/.gitconfig-github ~/.gitconfig-github
+	ln -fs ${DOTFILES_DIR_PATH}/.gitconfig-company ~/.gitconfig-company
 
 .PHONY: tmux
 tmux: ## Links .tmux.conf to ~/.tmux.conf

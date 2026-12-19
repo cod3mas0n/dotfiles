@@ -1,0 +1,6 @@
+[user]
+  name = Ali Mehraji
+  email = a.mehraji75@gmail.com
+  signingkey = D9C640E2F6CD3D80
+[commit]
+  gpgsign = true
