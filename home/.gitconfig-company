@@ -1,0 +1,6 @@
+[user]
+  name = Ali Mehraji
+  email = ali.mehraji@company.example.com
+  signingkey = <company signing key>
+[commit]
+  gpgsign = true
