@@ -3,9 +3,7 @@
 
 exclude_paths:
   - .git
-  - .ansible-lint
-  - .yamllint
-  - .yamlfmt
+  - .config/
 
 skip_list:
   - name[casing]
@@ -14,11 +12,4 @@ skip_list:
   - yaml
   - role-name
 
-mock_roles:
-  - AliMehraji.users
-
-enable_list:
-  - fqcn-builtins
-
 use_default_rules: true
-...
