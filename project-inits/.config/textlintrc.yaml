@@ -6,4 +6,3 @@ rules:
       - skipWords: []
       - skipRegExps: []
       - skipNodeTypes: ['Link', 'Image', 'BlockQuote', 'Emphasis', 'Code']
-...
