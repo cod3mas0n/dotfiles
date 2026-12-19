@@ -1,9 +1,31 @@
 [user]
   name = Ali Mehraji
-  email = ali.mehraji@snappshop.ir
-  signingkey = D1F98CF268C436A4
+  useConfigOnly = true
 [commit]
   gpgsign = true
+
+# GitHub repositories (personal identity)
+[includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
+  path = ~/.gitconfig-github
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com/**"]
+  path = ~/.gitconfig-github
+[includeIf "hasconfig:remote.*.url:ssh://git@github.com:*/**"]
+  path = ~/.gitconfig-github
+[includeIf "hasconfig:remote.*.url:https://github.com/**"]
+  path = ~/.gitconfig-github
+[includeIf "hasconfig:remote.*.url:gh:*/**"]
+  path = ~/.gitconfig-github
+
+# Company GitLab repositories (company identity)
+[includeIf "hasconfig:remote.*.url:git@gitlab.company.example:*/**"]
+  path = ~/.gitconfig-company
+[includeIf "hasconfig:remote.*.url:ssh://git@gitlab.company.example/**"]
+  path = ~/.gitconfig-company
+[includeIf "hasconfig:remote.*.url:ssh://git@gitlab.company.example:*/**"]
+  path = ~/.gitconfig-company
+[includeIf "hasconfig:remote.*.url:https://gitlab.company.example/**"]
+  path = ~/.gitconfig-company
+
 [alias]
   st = status
   pp = pull --prune
