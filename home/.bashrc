@@ -186,7 +186,14 @@ alias po='sudo shutdown --poweroff'
 alias curlx='curl -x "socks5h://127.0.0.1:10808"'
 alias open='gio open'
 
-export PATH=$HOME/.local/bin:$HOME/.cargo/bin:/usr/local/go/bin:$HOME/.iximiuz/labctl/bin:$HOME/.opencode/bin:$PATH
+GO_BINARIES_PATH="/usr/local/go/bin:${HOME}/go/bin"
+RUST_BINARIES_PATH="${HOME}/.cargo/bin"
+source "$HOME/.cargo/env"
+IXIMIUZ_LABS_BINARIES_PATH="${HOME}/.iximiuz/labctl/bin"
+AI_AGENTS_BINARIES_PATH="${HOME}/.opencode/bin"
+
+
+export PATH=${HOME}/.local/bin:${RUST_BINARIES_PATH}:${GO_BINARIES_PATH}:${IXIMIUZ_LABS_BINARIES_PATH}:${AI_AGENTS_BINARIES_PATH}:$PATH
 
 # ---- K8s --------
 
@@ -265,4 +272,3 @@ kube_config_gen() {
 	chmod +600 ${HOME}/.kube/config
 
 }
-source "$HOME/.cargo/env"
