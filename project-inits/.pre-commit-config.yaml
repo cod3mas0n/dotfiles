@@ -72,7 +72,7 @@ repos:
 
   # Ansible
   - repo: https://github.com/ansible/ansible-lint
-    rev: v25.8.1
+    rev: v26.11.1
     hooks:
       - id: ansible-lint
         args: ["-c", ".config/ansible-lint"]
