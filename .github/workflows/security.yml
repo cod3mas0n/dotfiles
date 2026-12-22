@@ -33,12 +33,12 @@ jobs:
           fetch-depth: 0
 
       - name: Run TruffleHog
-        uses: trufflesecurity/trufflehog@main
+        uses: trufflesecurity/trufflehog@v3.100.2
         with:
           path: ./
           base: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || '' }}
           head: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || '' }}
-          extra_args: --config=.trufflehog.yaml --exclude-paths=.trufflehog-exclude --results=verified,unverified,unknown
+          extra_args: --config=.config/trufflehog.yaml --exclude-paths=.config/trufflehog-exclude --results=verified,unverified,unknown
 
   gitleaks:
     name: Gitleaks Secret Scan

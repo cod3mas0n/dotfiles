@@ -84,7 +84,7 @@ jobs:
       - name: Run pre-commit hooks
         env:
           # TruffleHog full scan runs in the dedicated security.yml workflow
-          SKIP: trufflehog-full-scan
+          SKIP: trufflehog
         run: pre-commit run --all-files --show-diff-on-failure
 
   dotfiles-install:
