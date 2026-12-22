@@ -83,13 +83,14 @@ repos:
     hooks:
       - id: gitleaks
 
-  # Local TruffleHog secret scan
-  - repo: local
+  - repo: https://github.com/trufflesecurity/trufflehog
+    rev: v3.100.2
     hooks:
-      - id: trufflehog-full-scan
+      - id: trufflehog
         name: TruffleHog - Full Repository Secret Scan
-        entry: trufflehog filesystem . --config=.config/trufflehog.yaml --exclude-paths=.config/trufflehog-exclude --results=verified,unverified,unknown --no-update --fail
-        language: system
-        pass_filenames: false
+        args:
+          - --config=.config/trufflehog.yaml
+          - --exclude-paths=.config/trufflehog-exclude
+        stages: [pre-commit, pre-push]
         always_run: true
         verbose: true
