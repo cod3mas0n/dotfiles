@@ -71,7 +71,7 @@ DISABLE_AUTO_TITLE="true"
 # OMB_DEFAULT_ALIASES="check"
 
 # Would you like to use another custom folder than $OSH/custom?
-# OSH_CUSTOM=/path/to/new-custom-folder
+OSH_CUSTOM="$HOME/.oh-my-bash-custom"
 
 # To disable the uses of "sudo" by oh-my-bash, please set "false" to
 # this variable.  The default behavior for the empty value is "true".
@@ -94,10 +94,11 @@ completions=(
   composer
   ssh
   kubectl
+  kubectx
   helm
   terraform
-  kubectx
   rustup
+  mcli
 )
 
 # Which aliases would you like to load? (aliases can be found in ~/.oh-my-bash/aliases/*)
@@ -106,6 +107,7 @@ completions=(
 # Add wisely, as too many aliases slow down shell startup.
 aliases=(
   general
+  custom
 )
 
 # Which plugins would you like to load? (plugins can be found in ~/.oh-my-bash/plugins/*)
@@ -135,140 +137,4 @@ plugins=(
 
 source "$OSH"/oh-my-bash.sh
 
-# User configuration
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
-else
-  export EDITOR='mvim'
-fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# ssh
-# export SSH_KEY_PATH="~/.ssh/rsa_id"
-
-# Set personal aliases, overriding those provided by oh-my-bash libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-bash
-# users are encouraged to define aliases within the OSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
-#
-# Example aliases
-# alias bashconfig="mate ~/.bashrc"
-# alias ohmybash="mate ~/.oh-my-bash"
-
-# don't put duplicate lines in the history. See bash(1) for more options
-# ... or force ignoredups and ignorespace
-HISTCONTROL=ignoredups:ignorespace
-
-# append to the history file, don't overwrite it
-shopt -s histappend
-
-# for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
-
-# check the window size after each command and, if necessary,
-# update the values of LINES and COLUMNS.
-shopt -s checkwinsize
-
-alias vi='vim'
-export EDITOR="vim"
-
-alias re='reboot'
-alias po='sudo shutdown --poweroff'
-alias curlx='curl -x "socks5h://127.0.0.1:10808"'
-alias open='gio open'
-
-GO_BINARIES_PATH="/usr/local/go/bin:${HOME}/go/bin"
-RUST_BINARIES_PATH="${HOME}/.cargo/bin"
-source "$HOME/.cargo/env"
-IXIMIUZ_LABS_BINARIES_PATH="${HOME}/.iximiuz/labctl/bin"
-AI_AGENTS_BINARIES_PATH="${HOME}/.opencode/bin"
-
-
-export PATH=${HOME}/.local/bin:${RUST_BINARIES_PATH}:${GO_BINARIES_PATH}:${IXIMIUZ_LABS_BINARIES_PATH}:${AI_AGENTS_BINARIES_PATH}:$PATH
-
-# ---- K8s --------
-
-alias k='kubectl'
-alias kctx='kubectx'
-# the completion is enabled in completion section
-# source <(kubectl completion bash)
-complete -o default -F __start_kubectl k
-complete -F _kube_contexts kubectx kctx
-
-# ---- ArgoCD --------
-
-source <(argocd completion bash)
-# Argo WorkFlow
-# source <(argo completion bash)
-
-# ---- Iximiuz --------
-source <(labctl completion bash)
-
-# ---- FuzzyFinder (fzf) --------
-
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
-
-eval "$(fzf --bash)"
-export FZF_DEFAULT_OPTS='--height 40% --tmux bottom,40% --layout reverse --border top'
-export FZF_CTRL_T_OPTS="--walker-skip .git,node_modules,target --preview 'bat -n --color=always {}' --bind 'ctrl-/:change-preview-window(down|hidden|)'"
-export FZF_COMPLETION_OPTS='--border --info=inline'
-
-
-complete -C "${HOME}"/.minio-binaries/mc mc
-
-# https://silo.pgsty.com/download/#client-packages
-complete -C /usr/local/bin/mcli mcli
-
-## Go Proxy
-# export GO111MODULE=on
-# export GOPROXY=https://goproxy.cn
-
-# ---- git diff with vim --------
-
-alias gvdiff='git difftool --tool=vimdiff --no-prompt'
-
-alias mkpasswd='mkpasswd --method=SHA-512'
-
-# ---- Set proxy --------
-
-custom_setproxy() {
-    local proxy="${1:-http://127.0.0.1:10808}"
-
-    export HTTP_PROXY="$proxy"
-    export HTTPS_PROXY="$proxy"
-    export ALL_PROXY="$proxy"
-    export NO_PROXY="localhost,127.0.0.1,::1,.ir,*.ir"
-
-    # lowercase mirrors
-    export http_proxy="$HTTP_PROXY"
-    export https_proxy="$HTTPS_PROXY"
-    export all_proxy="$ALL_PROXY"
-    export no_proxy="$NO_PROXY"
-
-    echo "Proxy set to $proxy"
-}
-
-custom_unsetproxy() {
-    unset HTTP_PROXY HTTPS_PROXY ALL_PROXY NO_PROXY
-    unset http_proxy https_proxy all_proxy no_proxy
-    echo "Proxy unset."
-}
-
-kube_config_gen() {
-
-	mapfile -t KUBE_CONFIGS < <(find "${HOME}/.kube" -maxdepth 1 -type f -regex ".*.y[a]?ml")
-	local KUBE_CONFIG=$(IFS=:; echo "${KUBE_CONFIGS[*]}")
-	rm ${HOME}/.kube/config
-	KUBECONFIG=${KUBE_CONFIG} kubectl config view --merge --flatten > ${HOME}/.kube/config
-	chmod +600 ${HOME}/.kube/config
-
-}
+# Personal configuration (env, aliases, completions, functions) lives in $OSH_CUSTOM/*.sh
