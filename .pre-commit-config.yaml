@@ -19,6 +19,15 @@ repos:
       - id: check-symlinks
       - id: detect-private-key
 
+  # Shell scripts
+  - repo: https://github.com/jumanjihouse/pre-commit-hooks
+    rev: 3.0.0
+    hooks:
+      - id: shellcheck
+        args: [--severity, "error"]
+        exclude: "^.git"
+        files: "\\.sh$"
+
   # Markdown linting (configured via .config/mdlrc and .config/mdl_style.rb)
   - repo: https://github.com/markdownlint/markdownlint
     rev: v0.18.1
