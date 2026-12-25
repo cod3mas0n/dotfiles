@@ -25,7 +25,7 @@ repos:
     hooks:
       - id: shellcheck
         args: [--severity, "error"]
-        exclude: "^.git"
+        exclude: "^.git|^home/.oh-my-bash/custom"
         files: "\\.sh$"
 
   # Markdown linting (configured via .config/mdlrc and .config/mdl_style.rb)
