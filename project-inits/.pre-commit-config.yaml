@@ -76,6 +76,7 @@ repos:
     rev: v25.8.1
     hooks:
       - id: ansible-lint
+        language_version: python3
         args: ["-c", ".config/ansible-lint"]
 
   # Security - Staged Git secret detection
