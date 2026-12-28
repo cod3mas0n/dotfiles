@@ -82,9 +82,6 @@ jobs:
           pre-commit validate-config .pre-commit-config.yaml project-inits/.pre-commit-config.yaml
 
       - name: Run pre-commit hooks
-        env:
-          # TruffleHog full scan runs in the dedicated security.yml workflow
-          SKIP: trufflehog
         run: pre-commit run --all-files --show-diff-on-failure
 
   dotfiles-install:

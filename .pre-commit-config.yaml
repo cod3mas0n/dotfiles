@@ -41,15 +41,3 @@ repos:
     hooks:
       - id: gitleaks
         args: ["--pre-commit", "--redact", "--staged", "--verbose"]
-
-  - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.101.0
-    hooks:
-      - id: trufflehog
-        name: TruffleHog - Full Repository Secret Scan
-        args:
-          - --config=.config/trufflehog.yaml
-          - --exclude-paths=.config/trufflehog-exclude
-        stages: [pre-commit, pre-push]
-        always_run: true
-        verbose: true
