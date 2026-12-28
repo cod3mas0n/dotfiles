@@ -87,7 +87,7 @@ repos:
         args: ["--pre-commit", "--redact", "--staged", "--verbose"]
 
   - repo: https://github.com/trufflesecurity/trufflehog
-    rev: v3.100.2
+    rev: v3.101.0
     hooks:
       - id: trufflehog
         name: TruffleHog - Full Repository Secret Scan
