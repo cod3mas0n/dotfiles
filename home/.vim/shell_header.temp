@@ -3,3 +3,4 @@
 set -e
 set -o nounset                # unset variables as an error
 set -o pipefail               # makes sure a pipeline fails if any command in the chain fails.
+set -E                        # ERR traps propagate into functions and subshell contexts.
